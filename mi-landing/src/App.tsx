@@ -86,8 +86,8 @@ const values = [
 
 const pastEvents = [
   { title: "Festival de Primavera 2024", date: "Abril 2024", img: "/img/actividad1.mp4" },
-  { title: "Ceremonia de Graduación 2024", date: "Julio 2024", img: "https://images.unsplash.com/photo-1627764940620-90393d0e8c34?w=420&h=236&fit=crop&auto=format" },
-  { title: "Halloween & Día de Muertos 2024", date: "Octubre 2024", img: "https://images.unsplash.com/photo-1533222481259-ce20eda1e20b?w=420&h=236&fit=crop&auto=format" },
+  { title: "Ceremonia de Graduación 2024", date: "Julio 2024", img: "/img/actividad2.mp4" },
+  { title: "Halloween & Día de Muertos 2024", date: "Octubre 2024", img: "/img/actividad3.mp4" },
 ];
 
 // ── Scroll helper ─────────────────────────────────
@@ -395,7 +395,7 @@ function QuienesSomos() {
               En el <strong className="text-blue-700">CDI Petersen</strong>, creemos que los primeros
               años de vida son fundamentales para el desarrollo del ser humano. Nuestra misión es
               proporcionar una educación de calidad en un ambiente seguro, cálido y estimulante
-              que inspire a los niños a aprender con alegría.
+              que inspire a los niños a aprender con alegría para así FORMAR NIÑOS ALEGRES, AUTÓNOMOS Y COMPETITIVOS.
             </p>
             <p className="font-nunito text-gray-600 text-lg leading-relaxed mb-8">
               Trabajamos de la mano con las familias para crear una comunidad educativa sólida
@@ -576,30 +576,31 @@ function Eventos() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {pastEvents.map((ev) => (
-              <div
-                key={ev.title}
-                className="rounded-3xl overflow-hidden bg-gray-900 shadow-lg group cursor-pointer"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={ev.img}
-                    alt={ev.title}
-                    className="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-90 transition-all duration-300"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
-                      <svg className="w-7 h-7 text-blue-700 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                    <p className="font-poppins font-bold text-white text-sm">{ev.title}</p>
-                    <p className="font-nunito text-white/60 text-xs">{ev.date}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+  <div key={ev.title} className="rounded-3xl overflow-hidden bg-gray-900 shadow-lg">
+    <div className="relative h-56 overflow-hidden">
+      {ev.img.endsWith(".mp4") ? (
+        <video
+          src={ev.img}
+          controls
+          playsInline
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <>
+          <img
+            src={ev.img}
+            alt={ev.title}
+            className="w-full h-full object-cover opacity-80"
+          />
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+            <p className="font-poppins font-bold text-white text-sm">{ev.title}</p>
+            <p className="font-nunito text-white/60 text-xs">{ev.date}</p>
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+))}
           </div>
         </div>
 
@@ -711,7 +712,7 @@ function Contactanos() {
               <div className="text-center py-14">
                 <div className="text-6xl mb-5">🎉</div>
                 <h3 className="font-poppins font-bold text-2xl text-gray-900 mb-2">¡Mensaje enviado!</h3>
-                <p className="font-nunito text-gray-600">Te contactaremos muy pronto. ¡Gracias por tu interés en el CDI Petersen!</p>
+                <p className="font-nunito text-gray-600">Te contactaremos muy pronto. ¡Gracias por tu interés En CDI PETERSENen!</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
