@@ -85,9 +85,9 @@ const values = [
 ];
 
 const pastEvents = [
-  { title: "Festival de Primavera 2024", date: "Abril 2024", img: "/img/actividad1.mp4" },
-  { title: "Ceremonia de Graduación 2024", date: "Julio 2024", img: "/img/actividad2.mp4" },
-  { title: "Halloween & Día de Muertos 2024", date: "Octubre 2024", img: "/img/actividad3.mp4" },
+  { title: "Festival de Primavera 2024", date: "Abril 2026", img: "/img/actividad1.mp4", poster: "/img/actividadPatio.jpeg" },
+  { title: "Ceremonia de Graduación 2024", date: "Julio 2026", img: "/img/actividad2.mp4", poster: "/img/actividadPatio.jpeg" },
+  { title: "Halloween & Día de Muertos 2024", date: "Octubre 2026", img: "/img/actividad3.mp4", poster: "/img/actividadPatio.jpeg" },
 ];
 
 // ── Scroll helper ─────────────────────────────────
@@ -581,6 +581,8 @@ function Eventos() {
       {ev.img.endsWith(".mp4") ? (
         <video
           src={ev.img}
+          poster={ev.poster}
+          preload="metadata"
           controls
           playsInline
           className="w-full h-full object-cover"
