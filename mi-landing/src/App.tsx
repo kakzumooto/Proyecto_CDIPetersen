@@ -9,19 +9,19 @@ interface GalleryImage {
 
 // ── Data ──────────────────────────────────────────
 const galleryImages: GalleryImage[] = [
-  { id: "1", src: "/img/actividadPatio.jpeg", alt: "Niños jugando en el patio" },
-  { id: "2", src: "/img/cumpleaños.jpeg", alt: "Niña corriendo y riendo" },
-  { id: "3", src: "/img/patioBonito.jpeg", alt: "Niños tomados de la mano" },
-  { id: "4", src: "/img/diaDeMuertos.jpeg", alt: "Salón de clases colorido" },
-  { id: "5", src: "/img/recreo.jpeg", alt: "Aulas modernas y coloridas" },
-  { id: "6", src: "/img/robotica.jpeg", alt: "Amigos en el recreo" },
-  { id: "7", src: "/img/salonDeClases.jpeg", alt: "Grupo de niños felices" },
-  { id: "8", src: "/img/patioJuegos.jpeg", alt: "Niños jugando en el jardín" },
-  { id: "9", src: "/img/actividad2.jpeg", alt: "Aula amarilla con materiales" },
-  { id: "10", src: "/img/civico.jpeg", alt: "Aula amarilla con materiales" },
-  { id: "11", src: "/img/taekwondo.jpeg", alt: "Aula amarilla con materiales" },
-  { id: "11", src: "/img/maestras.jpeg", alt: "Aula amarilla con materiales" },
-  { id: "11", src: "/img/mamasBaile.jpeg", alt: "Aula amarilla con materiales" },
+  { id: "1", src: "/img/actividadPatio.jpeg", alt: "actividadPatio" },
+  { id: "2", src: "/img/cumpleaños.jpeg", alt: "cumpleaños" },
+  { id: "3", src: "/img/patioBonito.jpeg", alt: "patioBonito" },
+  { id: "4", src: "/img/diaDeMuertos.jpeg", alt: "diaDeMuertos" },
+  { id: "5", src: "/img/recreo.jpeg", alt: "recreo" },
+  { id: "6", src: "/img/robotica.jpeg", alt: "robotica" },
+  { id: "7", src: "/img/salonDeClases.jpeg", alt: "salonDeClases" },
+  { id: "8", src: "/img/manualidad.jpeg", alt: "manualidades" },
+  { id: "9", src: "/img/actividad2.jpeg", alt: "actividad2" },
+  { id: "10", src: "/img/civico.jpeg", alt: "civico" },
+  { id: "11", src: "/img/taekwondo.jpeg", alt: "taekwondo" },
+  { id: "12", src: "/img/maestras.jpeg", alt: "maestras" },
+  { id: "13", src: "/img/mamasBaile.jpeg", alt: "mamasBaile" },
 
 ];
 
@@ -33,6 +33,14 @@ const facilities = [
     color: "bg-blue-50 border-blue-100",
     accent: "text-blue-700",
     img: "/img/salonDeClases.jpeg",
+  },
+  {
+    icon: "🎨",
+    title: "Taller de Arte y Movimiento",
+    desc: "Combinamos pintura, manualidades y expresión corporal para estimular su creatividad, motricidad y alegría al descubrir su propio ritmo.",
+    color: "bg-orange-50 border-orange-100",
+    accent: "text-orange-700",
+    img: "/img/tallerArteMovimiento.jpeg",
   },
   {
     icon: "🌳",
@@ -57,6 +65,22 @@ const facilities = [
     color: "bg-pink-50 border-pink-100",
     accent: "text-pink-700",
     img: "/img/baletPatio.jpeg",
+  },
+  {
+    icon: "🌎",
+    title: "Inglés desde Maternal",
+    desc: "Aprendizaje natural y divertido del idioma inglés desde maternal hasta tercero de preescolar mediante canciones, juegos y dinámicas diarias.",
+    color: "bg-indigo-50 border-indigo-100",
+    accent: "text-indigo-700",
+    img: "/img/ingles.jpg",
+  },
+  {
+    icon: "📹",
+    title: "Seguridad y Circuito Cerrado",
+    desc: "Contamos con sistema de videovigilancia (CCTV) en nuestras instalaciones para brindar máxima tranquilidad, cuidado y protección a cada niño.",
+    color: "bg-teal-50 border-teal-100",
+    accent: "text-teal-700",
+    img: "/img/cctv.jpg",
   },
   {
     icon: "🥋",
@@ -128,10 +152,12 @@ function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Logo */}
-        <button onClick={() => handleNav("inicio")} className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center shadow-md">
-            <span className="text-white font-poppins font-bold text-sm tracking-tight">CDI</span>
-          </div>
+        <button onClick={() => handleNav("inicio")} className="flex items-center gap-3 group">
+          <img
+            src="/img/cdi.jpeg"
+            alt="Logo CDI Petersen"
+            className="w-10 h-10 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform duration-200"
+          />
           <div className="text-left">
             <div className="font-poppins font-bold text-blue-700 text-sm leading-tight">CDI Petersen</div>
             <div className="font-nunito text-gray-500 text-xs">Centro de Desarrollo Infantil</div>
@@ -259,7 +285,7 @@ function Hero() {
               onClick={() => scrollTo("contactanos")}
               className="bg-blue-700 hover:bg-blue-800 text-white font-poppins font-bold text-base px-8 py-4 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
             >
-              🎒 ¡Inscribe a tu hijo!
+              🎒 ¡Ven y conóce el mejor kinder!
             </button>
             <button
               onClick={() => scrollTo("quienes-somos")}
@@ -550,9 +576,18 @@ function Galeria() {
 function img_large(src: string) {
   return src.replace(/w=\d+&h=\d+/, "w=1200&h=800");
 }
-
+import { useRef } from "react";
 // ── Eventos ───────────────────────────────────────
 function Eventos() {
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
+const handlePlay = (currentIndex: number) => {
+  videoRefs.current.forEach((vid, index) => {
+    if (vid && index !== currentIndex) {
+      vid.pause();
+    }
+  });
+};
   return (
     <section id="eventos" className="bg-white py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -575,13 +610,17 @@ function Eventos() {
             <h3 className="font-poppins font-bold text-2xl text-gray-800">Eventos Pasados</h3>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {pastEvents.map((ev) => (
+            {pastEvents.map((ev,index) => (
   <div key={ev.title} className="rounded-3xl overflow-hidden bg-gray-900 shadow-lg">
     <div className="relative h-56 overflow-hidden">
       {ev.img.endsWith(".mp4") ? (
         <video
           src={ev.img}
           poster={ev.poster}
+          ref={(el) => {
+            videoRefs.current[index] = el;
+          }}
+          onPlay={() => handlePlay(index)}
           preload="metadata"
           controls
           playsInline
@@ -642,6 +681,22 @@ function Contactanos() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const whatsappNumber = "525558765545"; // Número del kinder con lada 52
+    const texto = [
+      "Hola, me gustaría pedir informes sobre *CDI Petersen* 📚",
+      "",
+      `*Nombre:* ${form.nombre}`,
+      `*Correo:* ${form.email}`,
+      form.telefono ? `*Teléfono:* ${form.telefono}` : null,
+      `*Mensaje:* ${form.mensaje}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(texto)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+
     setSent(true);
     setTimeout(() => setSent(false), 4500);
     setForm({ nombre: "", email: "", telefono: "", mensaje: "" });
@@ -677,8 +732,8 @@ function Contactanos() {
         </svg>
       ),
       label: "Correo Electrónico",
-      handle: "contacto@cdipetersen.mx",
-      href: "mailto:contacto@cdipetersen.mx",
+      handle: "direscpetersen@gmail.com",
+      href: "https://mail.google.com/mail/?view=cm&fs=1&to=direscpetersen@gmail.com&su=Informes%20CDI%20Petersen",
       bg: "bg-red-500 hover:bg-red-600",
     },
   ];
@@ -712,14 +767,14 @@ function Contactanos() {
           <div className="bg-white rounded-3xl p-8 shadow-2xl">
             {sent ? (
               <div className="text-center py-14">
-                <div className="text-6xl mb-5">🎉</div>
-                <h3 className="font-poppins font-bold text-2xl text-gray-900 mb-2">¡Mensaje enviado!</h3>
-                <p className="font-nunito text-gray-600">Te contactaremos muy pronto. ¡Gracias por tu interés En CDI PETERSENen!</p>
+                <div className="text-6xl mb-5">💬</div>
+                <h3 className="font-poppins font-bold text-2xl text-gray-900 mb-2">¡Abriendo WhatsApp!</h3>
+                <p className="font-nunito text-gray-600">Solo presiona enviar en tu chat para comunicarte con CDI Petersen.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <h3 className="font-poppins font-bold text-2xl text-gray-900 mb-2">Envíanos un mensaje</h3>
-                <p className="font-nunito text-gray-500 text-sm mb-6">Cuéntanos sobre tu hijo y te asesoraremos personalmente.</p>
+                <p className="font-nunito text-gray-500 text-sm mb-6">Cuéntanos sobre tu hijo y te asesoraremos por WhatsApp.</p>
                 <div>
                   <label className="block font-nunito font-semibold text-gray-700 text-sm mb-1.5">Nombre completo *</label>
                   <input
@@ -767,9 +822,9 @@ function Contactanos() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-blue-700 hover:bg-blue-800 text-white font-poppins font-bold py-4 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 text-base"
+                  className="w-full bg-green-600 hover:bg-green-700 text-white font-poppins font-bold py-4 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 text-base"
                 >
-                  Enviar Mensaje ✈️
+                  Enviar por WhatsApp 💬
                 </button>
               </form>
             )}
@@ -802,32 +857,32 @@ function Contactanos() {
 
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 mt-2">
               <h4 className="font-poppins font-bold text-white text-lg mb-5">📍 Encuéntranos</h4>
-          <ul className="space-y-3 font-nunito text-blue-100 text-sm">
-  <li className="flex items-start gap-2">
-    <span>📌</span>
-    <a
-      href="https://www.google.com/maps/search/?api=1&query=Calle+Mina+Lopez+14,+Capula,+54608+Tepotzotlán,+Méx.,+México"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hover:text-white underline decoration-blue-300/60 hover:decoration-white transition-colors"
-    >
-      Calle Mina López 14, Capula, 54608 Tepotzotlán, Méx., México
-    </a>
-  </li>
-  <li className="flex items-center gap-2">
-    <span>📞</span>
-    <a
-      href="tel:+525558765545"
-      className="hover:text-white transition-colors"
-    >
-      55 5876 5545
-    </a>
-  </li>
-  <li className="flex items-center gap-2">
-    <span>🕒</span>
-    <span>Lunes a Viernes: 8:30 am – 3:00 pm (15:00 hrs)</span>
-  </li>
-</ul>
+              <ul className="space-y-3 font-nunito text-blue-100 text-sm">
+                <li className="flex items-start gap-2">
+                  <span>📌</span>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Calle+Mina+Lopez+14,+Capula,+54608+Tepotzotlán,+Méx.,+México"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white underline decoration-blue-300/60 hover:decoration-white transition-colors"
+                  >
+                    Calle Mina López 14, Capula, 54608 Tepotzotlán, Méx., México
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>📞</span>
+                  <a
+                    href="tel:+525558765545"
+                    className="hover:text-white transition-colors"
+                  >
+                    55 5876 5545
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>🕒</span>
+                  <span>Lunes a Viernes: 8:30 am – 3:00 pm (15:00 hrs)</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -835,9 +890,27 @@ function Contactanos() {
     </section>
   );
 }
-
 // ── Footer ────────────────────────────────────────
 function Footer() {
+  const nowMx = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Mexico_City",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
+
+  const weekday = nowMx.find((p) => p.type === "weekday")?.value ?? "";
+  const hour = Number(nowMx.find((p) => p.type === "hour")?.value ?? 0);
+  const minute = Number(nowMx.find((p) => p.type === "minute")?.value ?? 0);
+
+  const isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(weekday);
+  const currentMinutes = hour * 60 + minute;
+  const opensAt = 8 * 60 + 30;  // 08:30 hrs
+  const closesAt = 15 * 60 + 0; // 15:00 hrs
+
+  const isOpenNow = isWeekday && currentMinutes >= opensAt && currentMinutes < closesAt;
+
   return (
     <footer className="bg-gray-950 text-white pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -854,17 +927,24 @@ function Footer() {
               </div>
             </div>
             <p className="font-nunito text-gray-400 leading-relaxed max-w-sm text-sm">
-              Formando el futuro un niño a la vez desde 2009. Educación de calidad en un ambiente seguro,
+              Formando el futuro un niño a la vez desde Agosto 1999. Educación de calidad en un ambiente seguro,
               amoroso y estimulante en el corazón del Estado de México.
             </p>
             <div className="flex gap-3 mt-6">
-              {["TikTok", "Facebook", "Email"].map((s) => (
+              {[
+                { name: "TikTok", icon: "♪", href: "https://tiktok.com" },
+                { name: "Facebook", icon: "f", href: "https://www.facebook.com/cdipetersen?locale=es_LA" },
+                { name: "Email", icon: "@", href: "https://mail.google.com/mail/?view=cm&fs=1&to=direscpetersen@gmail.com&su=Informes%20CDI%20Petersen" },
+              ].map((s) => (
                 <a
-                  key={s}
-                  href="#"
+                  key={s.name}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
                   className="w-9 h-9 bg-white/10 hover:bg-white/20 rounded-lg flex items-center justify-center transition-colors text-gray-400 hover:text-white"
                 >
-                  <span className="text-sm">{s === "TikTok" ? "♪" : s === "Facebook" ? "f" : "@"}</span>
+                  <span className="text-sm">{s.icon}</span>
                 </a>
               ))}
             </div>
@@ -875,8 +955,8 @@ function Footer() {
             <h5 className="font-poppins font-bold text-white text-base mb-5">Contacto</h5>
             <ul className="space-y-3 font-nunito text-gray-400 text-sm">
               <li>📞 (55) 58765545</li>
-              <li>📧 contacto@cdipetersen.mx</li>
-              <li>📌 calle Mina López 14, Capula, 54608 Tepotzotlán, Méx., México</li>
+              <li>📧 direscpetersen@gmail.com</li>
+              <li>📌 Calle Mina López 14, Capula, 54608 Tepotzotlán, Méx., México</li>
               <li>🌐 Estado de México, México</li>
             </ul>
           </div>
@@ -889,24 +969,30 @@ function Footer() {
                 <span>Lun – Vie</span>
                 <span className="text-white font-semibold">8:30 – 15:00</span>
               </li>
-             
               <li className="flex justify-between gap-4">
-                <span>Domingos</span>
+                <span>Sábados y Domingos</span>
                 <span className="text-gray-600">Cerrado</span>
               </li>
             </ul>
             <div className="mt-5">
-              <span className="inline-flex items-center gap-1.5 bg-green-500/20 text-green-400 font-nunito text-xs font-semibold px-3 py-1.5 rounded-full">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                Abierto ahora
-              </span>
+              {isOpenNow ? (
+                <span className="inline-flex items-center gap-1.5 bg-green-500/20 text-green-400 font-nunito text-xs font-semibold px-3 py-1.5 rounded-full">
+                  <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                  Abierto ahora
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 bg-red-500/20 text-red-400 font-nunito text-xs font-semibold px-3 py-1.5 rounded-full">
+                  <span className="w-2 h-2 bg-red-400 rounded-full" />
+                  Cerrado ahora
+                </span>
+              )}
             </div>
           </div>
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-nunito text-gray-500 text-sm">
-            © 2025 CDI Petersen. Todos los derechos reservados.
+            © {new Date().getFullYear()} CDI Petersen. Todos los derechos reservados.
           </p>
           <div className="flex flex-wrap gap-5 justify-center">
             {["Aviso de Privacidad", "Términos de Uso", "Reglamento Escolar"].map((link) => (
@@ -925,7 +1011,7 @@ function Footer() {
 function WhatsAppFAB() {
   return (
     <a
-      href="https://wa.me/5591931185?text=Hola%2C%20me%20interesa%20inscribir%20a%20mi%20hijo%20en%20el%20CDI%20Petersen"
+      href="https://wa.me/525558765545?text=Hola%2C%20me%20interesa%20inscribir%20a%20mi%20hijo%20en%20el%20CDI%20Petersen"
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-40 group"
