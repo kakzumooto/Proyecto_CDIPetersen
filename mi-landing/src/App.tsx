@@ -10,7 +10,7 @@ interface GalleryImage {
 // ── Data ──────────────────────────────────────────
 const galleryImages: GalleryImage[] = [
   { id: "1", src: "/img/actividadPatio.jpeg", alt: "actividadPatio" },
-  { id: "2", src: "/img/cumpleaños.jpeg", alt: "cumpleaños" },
+  { id: "2", src: "/img/cumpleanos.jpeg", alt: "cumpleaños" },
   { id: "3", src: "/img/patioBonito.jpeg", alt: "patioBonito" },
   { id: "4", src: "/img/diaDeMuertos.jpeg", alt: "diaDeMuertos" },
   { id: "5", src: "/img/recreo.jpeg", alt: "recreo" },
@@ -109,9 +109,10 @@ const values = [
 ];
 
 const pastEvents = [
-  { title: "Festival de Primavera 2024", date: "Abril 2026", img: "/img/actividad1.mp4", poster: "/img/actividadPatio.jpeg" },
-  { title: "Ceremonia de Graduación 2024", date: "Julio 2026", img: "/img/actividad2.mp4", poster: "/img/actividadPatio.jpeg" },
-  { title: "Halloween & Día de Muertos 2024", date: "Octubre 2026", img: "/img/actividad3.mp4", poster: "/img/actividadPatio.jpeg" },
+  { title: "Festival de Primavera 2024", date: "Abril 2026", img: "/videos/actividad1.mp4", poster: "/img/actividadPatio.jpeg" },
+  { title: "Ceremonia de Graduación 2024", date: "Julio 2026", img: "/videos/actividad2.mp4", poster: "/img/actividadPatio.jpeg" },
+  { title: "Halloween & Día de Muertos 2024", date: "Octubre 2026", img: "/videos/actividad3.mp4", poster: "/img/actividadPatio.jpeg" },
+  { title: "Halloween & Día de Muertos 2024", date: "Octubre 2026", img: "/videos/navidad.mp4", poster: "/img/navidadFondoVideo.jpg" },
 ];
 
 // ── Scroll helper ─────────────────────────────────
