@@ -9,8 +9,10 @@ interface GalleryImage {
 
 // ── Data ──────────────────────────────────────────
 const galleryImages: GalleryImage[] = [
+
+  
   { id: "1", src: "/img/actividadPatio.jpeg", alt: "actividadPatio" },
-  { id: "2", src: "/img/cumpleanos.jpeg", alt: "cumpleaños" },
+  { id: "2", src: "/img/NAVIDAD.jpeg", alt: "Navidad" },
   { id: "3", src: "/img/patioBonito.jpeg", alt: "patioBonito" },
   { id: "4", src: "/img/diaDeMuertos.jpeg", alt: "diaDeMuertos" },
   { id: "5", src: "/img/recreo.jpeg", alt: "recreo" },
@@ -22,6 +24,16 @@ const galleryImages: GalleryImage[] = [
   { id: "11", src: "/img/taekwondo.jpeg", alt: "taekwondo" },
   { id: "12", src: "/img/maestras.jpeg", alt: "maestras" },
   { id: "13", src: "/img/mamasBaile.jpeg", alt: "mamasBaile" },
+    //-----Nuevas imágenes Navudad-----
+  
+  { id: "14", src: "/img/NAVIDAD 2.jpeg", alt: "NAVIDAD 2" },
+  { id: "15", src: "/img/NAVIDAD 3.jpeg", alt: "NAVIDAD 3" },
+  { id: "16", src: "/img/NAVIDAD 4.jpeg", alt: "NAVIDAD 4" },
+  { id: "17", src: "/img/NAVIDAD 5.jpeg", alt: "NAVIDAD 5" },
+  { id: "18", src: "/img/NAVIDAD 6.jpeg", alt: "NAVIDAD 6" },
+  { id: "19", src: "/img/NAVIDAD 7.jpeg", alt: "NAVIDAD 7" },
+  { id: "20", src: "/img/NAVIDAD 8.jpeg", alt: "NAVIDAD 8" },
+  { id: "21", src: "/img/NAVIDAD 9.jpeg", alt: "NAVIDAD 9" },
 
 ];
 
